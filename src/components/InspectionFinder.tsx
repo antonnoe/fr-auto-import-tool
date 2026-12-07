@@ -15,7 +15,7 @@ export function InspectionFinder({ details, onSelect }: { details: ImportDetails
   const [selectedId, setSelectedId] = useState('');
   const request = useRef<AbortController | null>(null);
   useEffect(() => () => request.current?.abort(), []);
-  function invalidate() { request.current?.abort(); setBusy(false); setResult(null); setError(''); }
+  function invalidate() { request.current?.abort(); setBusy(false); setResult(null); setError(''); setSelectedId(''); }
   async function search(broad = false) {
     request.current?.abort();
     if (!/^\d{5}$/.test(postcode) || !energy) { setError('Vul de postcode in en kies de brandstof van uw voertuig.'); return; }
