@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { BuyOrImport } from './BuyOrImport';
 import { CostsOverview } from './CostsOverview';
 import { PlanOverview } from './PlanOverview';
 import { emptyBudget } from '@/lib/budget';
@@ -28,6 +29,10 @@ function CarDrawing() {
 
 export function ImportWizard() {
   const [details, setDetails] = useState(initialDetails);
+  const [comparing, setComparing] = useState(false);
+  const [phase, setPhase] = useState('');
+  const [vehicleLocation, setVehicleLocation] = useState('');
+  const canSkipRegion = details.situation === 'move' && phase === 'planning';
   const [stage, setStage] = useState(1);
   const [question, setQuestion] = useState(0);
   const [setupComplete, setSetupComplete] = useState(false);
@@ -119,6 +124,8 @@ export function ImportWizard() {
   function chooseCommune(commune: Commune) { update({ commune: commune.name, department: commune.department, region: commune.region }); }
   function continueSetup() {
     if (question === 0 && !details.situation) { setError('Kies welke situatie bij u past.'); return; }
+    if (question === 0 && !phase) { setError('Geef aan hoever u bent met uw verhuizing of aankoop.'); return; }
+    if (question === 0 && details.situation === 'move' && phase === 'started' && !vehicleLocation) { setError('Kies waar het voertuig nu staat.'); return; }
     if (question === 1 && !details.vehicleType) { setError('Kies uw voertuigtype.'); return; }
     if (question === 2 && !details.origin) { setError('Kies waar het voertuig nu geregistreerd is.'); return; }
     if (question === 3) {
@@ -131,7 +138,7 @@ export function ImportWizard() {
     if (question === 4) {
       if (!parseIsoDate(details.applicationDate)) { setError('Vul een geldige aanvraagdatum in.'); return; }
       if (details.firstRegistrationDate && details.firstRegistrationDate > details.applicationDate) { setError('De aanvraagdatum ligt vóór de eerste toelating. Controleer beide datums.'); return; }
-      if (!details.region) { setError('Zoek uw gemeente op of kies uw Franse regio.'); return; }
+      if (!details.region && !canSkipRegion) { setError('Zoek uw gemeente op of kies uw Franse regio.'); return; }
       setSetupComplete(true); setStage(2); return;
     }
     setQuestion(value => value + 1);
@@ -141,12 +148,32 @@ export function ImportWizard() {
   return <main className="import-app">
     <header className="app-brand"><span className="brand-mark" aria-hidden="true">if.</span><span>Infofrankrijk <span className="brand-divider">/</span> praktische keuzehulp</span><span className="brand-tag">Testversie</span></header>
     <section className={`import-hero ${stage !== 1 || question !== 0 ? 'is-compact' : ''}`}><div><span className="eyebrow">Goed voorbereid op weg</span><h1>Mijn auto op Frans kenteken</h1><p>Wat kost het, wat hebt u nodig en wat moet u eerst regelen?</p></div><CarDrawing /></section>
-    <nav className="journey-nav" aria-label="Voortgang"><ol>{['Mijn voertuig', 'Mijn kosten', 'Mijn stappenplan'].map((label, index) => <li key={label} className={stage === index + 1 ? 'is-current' : stage > index + 1 ? 'is-completed' : ''}><button type="button" aria-current={stage === index + 1 ? 'step' : undefined} disabled={index > 0 && !setupComplete} onClick={() => { setStage(index + 1); if (index === 0) setQuestion(0); }}><span className="nav-number">{stage > index + 1 ? '✓' : index + 1}</span><span>{label}</span></button></li>)}</ol></nav>
+    <nav className="journey-nav" aria-label="Voortgang"><ol>{['Mijn voertuig', 'Mijn kosten', 'Mijn stappenplan'].map((label, index) => <li key={label} className={stage === index + 1 ? 'is-current' : stage > index + 1 ? 'is-completed' : ''}><button type="button" aria-current={stage === index + 1 ? 'step' : undefined} disabled={index > 0 && !setupComplete} onClick={() => { setComparing(false); setStage(index + 1); if (index === 0) setQuestion(0); }}><span className="nav-number">{stage > index + 1 ? '✓' : index + 1}</span><span>{label}</span></button></li>)}</ol></nav>
     <div className="wizard-surface">
-      {stage === 1 && <section className="setup-section" aria-labelledby="question-title">
+      <BuyOrImport open={stage === 1 && comparing} onBack={() => setComparing(false)} />
+      {stage === 1 && !comparing && <section className="setup-section" aria-labelledby="question-title">
         <div className="question-topline"><span className="eyebrow">Stap 1 van 3</span><span>Vraag {question + 1} van 5</span></div><div className="question-progress" aria-hidden="true"><span style={{ width: `${(question + 1) * 20}%` }} /></div>
         <h2 id="question-title" ref={questionHeading} tabIndex={-1}>{title}</h2>
-        {question === 0 && <><p className="question-intro">We stemmen de uitleg en de documenten op uw situatie af.</p><fieldset className="choice-grid"><legend className="sr-only">Uw situatie</legend><Choice name="situation" selected={details.situation === 'move'} title="Ik neem mijn eigen voertuig mee" description="Bijvoorbeeld omdat ik naar Frankrijk verhuis." onSelect={() => update({ situation: 'move' })} /><Choice name="situation" selected={details.situation === 'purchase'} title="Ik koop of heb een voertuig gekocht" description="Ik wil het daarna in Frankrijk inschrijven." onSelect={() => update({ situation: 'purchase' })} /></fieldset><div className="quiet-note"><span aria-hidden="true">✓</span> Geen account nodig. U kunt uw stappenplan straks printen of als PDF bewaren.</div></>}
+        {question === 0 && <><p className="question-intro">We stemmen de uitleg en de documenten op uw situatie af.</p><fieldset className="choice-grid"><legend className="sr-only">Uw situatie</legend><Choice name="situation" selected={details.situation === 'move'} title="Ik neem mijn eigen voertuig mee" description="Bijvoorbeeld omdat ik naar Frankrijk verhuis." onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'move' }); }} /><Choice name="situation" selected={details.situation === 'purchase'} title="Ik koop of heb een voertuig gekocht" description="Ik wil het daarna in Frankrijk inschrijven." onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'purchase' }); }} /></fieldset>
+          <p><button type="button" className="text-button" onClick={() => setComparing(true)}>Twijfelt u nog? Vergelijk meenemen met kopen in Frankrijk →</button></p>
+          {details.situation && <label className="field">
+            <span>{details.situation === 'move' ? 'Bent u al in Frankrijk gevestigd?' : 'Hebt u het voertuig al gekocht?'}</span>
+            <select value={phase} onChange={event => { setPhase(event.target.value); setVehicleLocation(''); }}>
+              <option value="">Kies uw situatie</option>
+              <option value="planning">{details.situation === 'move' ? 'Nee, ik bereid mijn verhuizing voor' : 'Nee, ik vergelijk mijn opties'}</option>
+              <option value="started">{details.situation === 'move' ? 'Ja, ik woon al in Frankrijk' : 'Ja, ik heb het voertuig gekocht'}</option>
+            </select>
+          </label>}
+          {details.situation === 'move' && phase === 'started' && <label className="field">
+            <span>Waar staat uw voertuig nu?</span>
+            <select value={vehicleLocation} onChange={event => setVehicleLocation(event.target.value)}>
+              <option value="">Kies waar het voertuig staat</option>
+              <option value="fr">In Frankrijk</option>
+              <option value="abroad">In Nederland, België of een ander land</option>
+              <option value="unknown">Weet ik nog niet</option>
+            </select>
+          </label>}
+          <div className="quiet-note"><span aria-hidden="true">✓</span> Geen account nodig. U kunt uw stappenplan straks printen of als PDF bewaren.</div></>}
         {question === 1 && <><p className="question-intro">Ieder voertuig krijgt zijn eigen vragen en documenten.</p><fieldset className="choice-grid vehicle-choices"><legend className="sr-only">Voertuigtype</legend>{[
           { type: 'personenauto' as const, title: 'Personenauto', description: 'Een gewone auto op EU-kenteken.' },
           { type: 'camper_tot_35t' as const, title: 'Camper', description: 'Tot en met 3,5 ton toegestaan totaalgewicht.' },
@@ -171,7 +198,7 @@ export function ImportWizard() {
           </div>}
         </>}
         {question === 4 && <>
-          <p className="question-intro">Met uw postcode vinden we de gemeente, het departement en de juiste regio.</p><div className="lookup-block"><label className="field" htmlFor="french-postcode"><span>Franse postcode</span></label><div className="lookup-row"><input id="french-postcode" className="postcode-input" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={details.postcode} onChange={event => { placeRequest.current?.abort(); setPlaceBusy(false); setCommunes([]); setPlaceError(''); update({ postcode: event.target.value.replace(/\D/g, ''), commune: '', department: '', region: '' }); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); void findPlace(); } }} /><button type="button" disabled={placeBusy} onClick={() => void findPlace()}>{placeBusy ? 'Gemeente zoeken…' : 'Zoek mijn gemeente'}</button></div>{placeError && <p className="field-feedback" role="status">{placeError}</p>}
+          <p className="question-intro">{canSkipRegion ? 'Weet u nog niet waar u gaat wonen? Laat postcode en regio dan leeg. U kunt alvast uw stappenplan bekijken.' : 'Met uw postcode vinden we de gemeente, het departement en de juiste regio.'}</p><div className="lookup-block"><label className="field" htmlFor="french-postcode"><span>Franse postcode</span></label><div className="lookup-row"><input id="french-postcode" className="postcode-input" type="text" inputMode="numeric" autoComplete="postal-code" maxLength={5} value={details.postcode} onChange={event => { placeRequest.current?.abort(); setPlaceBusy(false); setCommunes([]); setPlaceError(''); update({ postcode: event.target.value.replace(/\D/g, ''), commune: '', department: '', region: '' }); }} onKeyDown={event => { if (event.key === 'Enter') { event.preventDefault(); void findPlace(); } }} /><button type="button" disabled={placeBusy} onClick={() => void findPlace()}>{placeBusy ? 'Gemeente zoeken…' : 'Zoek mijn gemeente'}</button></div>{placeError && <p className="field-feedback" role="status">{placeError}</p>}
           {communes.length > 1 && <label className="field"><span>Kies uw gemeente</span><select value={communes.find(place => place.name === details.commune)?.code ?? ''} onChange={event => { const selected = communes.find(place => place.code === event.target.value); if (selected) chooseCommune(selected); }}><option value="">Kies de juiste gemeente</option>{communes.map(place => <option value={place.code} key={place.code}>{place.name} ({place.department})</option>)}</select></label>}
           {details.commune && <div className="found-vehicle" role="status"><span className="found-check" aria-hidden="true">✓</span><div><strong>{details.commune} ({details.department})</strong><span>{details.region}</span></div></div>}
           <button type="button" className="text-button" onClick={() => setManualRegion(value => !value)}>{manualRegion ? 'Regiokeuze sluiten' : 'Ik kies mijn regio handmatig →'}</button></div>
@@ -183,7 +210,12 @@ export function ImportWizard() {
         <div className="wizard-actions"><button type="button" className="button-secondary" disabled={question === 0} onClick={() => setQuestion(value => value - 1)}>← Terug</button><button type="button" onClick={continueSetup} disabled={vehicleBusy || placeBusy || scopeVisible}>{question === 4 ? 'Bekijk mijn kosten' : 'Verder'} →</button></div>
       </section>}
       {stage === 2 && <section aria-label="Mijn kosten"><CostsOverview details={details} input={budget} onChange={setBudget} onCentreSelect={chooseCentre} /><div className="wizard-actions"><button type="button" className="button-secondary" onClick={() => { setStage(1); setQuestion(3); }}>← Gegevens aanpassen</button><button type="button" onClick={() => setStage(3)}>Bekijk mijn stappenplan →</button></div></section>}
-      {stage === 3 && <section aria-label="Mijn stappenplan"><PlanOverview details={details} documents={documents} onDocumentsChange={setDocuments} inspectionDate={inspectionDate} onInspectionDateChange={setInspectionDate} professional={professional} onProfessionalChange={setProfessional} budgetInput={budget} selectedCentre={selectedCentre} onCentreSelect={chooseCentre} /><div className="wizard-actions no-print"><button type="button" className="button-secondary" onClick={() => setStage(2)}>← Terug naar mijn kosten</button></div></section>}
+      {stage === 3 && <section aria-label="Mijn stappenplan">
+        {details.situation === 'move' && phase === 'planning' && <div className="notice"><strong>Voor uw vertrek</strong><p>Leg uw voertuigpapieren klaar, controleer de kosten en bespreek met uw verzekeraar hoe u de overgang regelt.</p></div>}
+        {details.situation === 'move' && phase === 'started' && vehicleLocation === 'abroad' && <div className="notice"><strong>Uw voertuig staat nog in het buitenland</strong><p>Stem vervoer, registratie en dekking vooraf af met uw verzekeraar en de registratie-instantie in het land waar het voertuig op kenteken staat.</p></div>}
+        {details.situation === 'move' && phase === 'started' && vehicleLocation === 'fr' && <div className="notice"><strong>Uw voertuig staat al in Frankrijk</strong><p>Controleer eerst of de registratie en verzekeringsdekking nog geldig zijn. Zoek daarna hieronder de eerstvolgende stap voor uw dossier.</p></div>}
+        {details.situation === 'purchase' && phase === 'planning' && <div className="notice"><strong>Vóór u koopt</strong><p>Controleer uw begroting, inclusief eventuele malus, en vraag de verkoper welke voertuigpapieren beschikbaar zijn.</p></div>}
+        <PlanOverview details={details} documents={documents} onDocumentsChange={setDocuments} inspectionDate={inspectionDate} onInspectionDateChange={setInspectionDate} professional={professional} onProfessionalChange={setProfessional} budgetInput={budget} selectedCentre={selectedCentre} onCentreSelect={chooseCentre} /><div className="wizard-actions no-print"><button type="button" className="button-secondary" onClick={() => setStage(2)}>← Terug naar mijn kosten</button></div></section>}
     </div>
     <footer className="app-footer"><p>Voorbereiding en raming; de bevoegde instantie beoordeelt uw aanvraag. Broncontrole: <strong>7 december 2026</strong>.</p><details className="sources-disclosure no-print"><summary>Bronnen en controledata</summary><ul>{Object.values(sources).map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.name}</a><span>Actualisatie: {source.updated} · gecontroleerd 07-12-2026</span></li>)}</ul></details><p className="privacy-note">Geen account of documentupload. Kenteken en postcode worden bij zoeken via onze tool opgevraagd bij de RDW en de Franse overheids-API. Uw ingevulde dossier en afvinklijst worden niet op onze server opgeslagen.</p></footer>
   </main>;
