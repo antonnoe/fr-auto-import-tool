@@ -1,4 +1,9 @@
 export const stepGuides: Record<string, { actions: string[]; documents: string; done: string }> = {
+  foreignExport: {
+    actions: ['Vraag de registratie-instantie in het herkomstland of het consulaat welke uitschrijf- en plaatformaliteiten gelden.', 'Laat bevestigen welke documenten en eventuele platen u moet bewaren of inleveren voor de overgang naar een Frans kenteken.', 'Stem de afhandeling vooraf af met uw verzekeraar en de Franse aanvraag.'],
+    documents: 'Voertuigpapieren en de schriftelijk bevestigde instructies voor uw land van herkomst.',
+    done: 'U hebt de toepasselijke buitenlandse formaliteiten gecontroleerd en de afhandeling afgestemd.'
+  },
   identity: {
     actions: ['Controleer of naam en voertuigidentificatie bij uw dossier passen.', 'Maak scherpe foto’s of scans van de voertuigpapieren en uw identiteitsbewijs. Controleer of alle kanten en pagina’s leesbaar zijn.', 'Voeg bij aankoop de factuur of koopovereenkomst toe en bewaar de originelen.'],
     documents: 'Identiteitsbewijs, oorspronkelijk kentekenbewijs en bij aankoop de factuur of koopovereenkomst.',

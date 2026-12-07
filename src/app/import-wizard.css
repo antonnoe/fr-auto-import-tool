@@ -181,7 +181,8 @@
 .import-app .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 @media (max-width: 680px) {
   .import-app { padding: 18px 14px 26px; font-size: 17px; }
-  .import-app .brand-tag { display: none; }
+  .import-app .app-brand { flex-wrap: wrap; }
+  .import-app .brand-tag { display: block; flex-basis: 100%; margin-left: 47px; font-size: 9px; }
   .import-app .import-hero { padding: 28px 3px 25px; }
   .import-app .hero-car { display: none; }
   .import-app .import-hero h1 { font-size: 29px; }

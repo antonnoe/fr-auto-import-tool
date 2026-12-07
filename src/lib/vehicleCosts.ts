@@ -160,6 +160,9 @@ export function calculateVehicleCosts(input: VehicleCostInput): VehicleCostEstim
       'Btw-aandachtspunt bij aankoop: alleen meer dan zes maanden én meer dan 6.000 km geldt als gebruikt. Laat de fiscale behandeling bevestigen; eventuele btw is niet in deze registratiekosten opgenomen.'
     );
   }
+  if (!trailer && input.situation === 'purchase' && purchaseVatStatus(input.firstRegistrationDate ?? '', input.deliveryDate ?? '', input.mileageKm ?? null) === 'unknown') {
+    warnings.push('Btw-beoordeling nog open: vul de eerste toelating, leveringsdatum en kilometerstand bij levering aan. Eventuele btw is niet in de begroting opgenomen.');
+  }
 
   if (
     inspectionRequired(type, input.firstRegistrationDate ?? '', input.calculationDate) === true &&

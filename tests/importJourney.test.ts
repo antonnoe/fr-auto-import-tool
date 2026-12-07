@@ -98,6 +98,9 @@ test('checklist adapts to young car, trailer and current combined quitus departm
     assert.match(quitus!.description, /geen los e-mailtraject/);
   }
   assert.match(getPlanItems(car).find(item => item.id === 'quitus')!.description, /belastingkantoor/);
+  const belgianItems = getPlanItems({ ...car, origin: 'BE' });
+  assert.ok(belgianItems.some(item => item.id === 'foreignExport'));
+  assert.ok(!belgianItems.some(item => item.id === 'export'));
 });
 
 test('a checked inspection is not ready without a recent report date', () => {

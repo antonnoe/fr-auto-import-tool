@@ -2,6 +2,7 @@ export const CHECKED_ON = '2026-12-07';
 
 export const sources = {
   registration: { name: 'Service-Public · Inschrijving bij verhuizing', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F34300', updated: '26-02-2026' },
+  movingDeadline: { name: 'Service-Public · Aanvraagtermijn bij vestiging', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F10519', updated: '26-02-2026' },
   fiscalPower: { name: 'Légifrance · Fiscale pk (L421-14 en L421-16)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044603283', updated: 'geldig sinds 01-01-2022' },
   ageReduction: { name: 'Légifrance · Tienjaarskorting (L421-45)', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044603205', updated: 'geldig sinds 01-01-2022' },
   regionalRates: { name: 'Service-Public · Regionale tarieven 2026', url: 'https://www.service-public.gouv.fr/particuliers/actualites/A18021', updated: '26-02-2026' },
@@ -13,8 +14,8 @@ export const sources = {
   rdw: { name: 'RDW · Open voertuiggegevens', url: 'https://www.rdw.nl/over-rdw/dienstverlening/open-data/algemene-informatie', updated: 'actualisatiedatum niet vermeld' },
   export: { name: 'RDW · Voertuig exporteren', url: 'https://www.rdw.nl/invoeren-exporteren-doorvoeren/voertuig-exporteren', updated: 'actualisatiedatum niet vermeld' },
   geography: { name: 'Etalab · Gemeenten op postcode', url: 'https://geo.api.gouv.fr/decoupage-administratif/communes', updated: 'actualisatiedatum niet vermeld' },
-  temporary: { name: 'Service-Public · CPI en CPI WW', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16542', updated: '01-01-2026' }
-  ,inspectionPrices: { name: 'DGCCRF · Keuringscentra en gepubliceerde tarieven', url: 'https://prix.conso.gouv.fr/controle-technique/donnees-publiques', updated: 'actualisatiedatum niet vermeld; per centrum getoond' }
+  temporary: { name: 'Service-Public · CPI en CPI WW', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16542', updated: '01-01-2026' },
+  inspectionPrices: { name: 'DGCCRF · Keuringscentra en gepubliceerde tarieven', url: 'https://prix.conso.gouv.fr/controle-technique/donnees-publiques', updated: 'actualisatiedatum niet vermeld; per centrum getoond' }
 } as const;
 
 export const officialLinks = {

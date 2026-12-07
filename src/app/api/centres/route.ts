@@ -14,7 +14,7 @@ export async function GET(request: NextRequest) {
   const query = `cct_code_postal:${area} AND cat_vehicule_libelle:"${category}" AND cat_energie_libelle:"${energy}"`;
   const params = new URLSearchParams({ dataset: 'prix-controle-technique', rows: '100', q: query });
   try {
-    const response = await fetch(`https://data.economie.gouv.fr/api/records/1.0/search/?${params}`, { signal: AbortSignal.timeout(10000), next: { revalidate: 3600 } });
+    const response = await fetch(`https://data.economie.gouv.fr/api/records/1.0/search/?${params}`, { signal: AbortSignal.timeout(10000), cache: 'no-store' });
     if (!response.ok) throw new Error('Public price data unavailable');
     const data = await response.json();
     if (!Array.isArray(data.records)) throw new Error('Invalid public price response');
