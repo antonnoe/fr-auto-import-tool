@@ -1,5 +1,8 @@
 import fixedFees2026 from '../data/registrationFees2026.json';
 import regionalCvRates2026 from '../data/regionalCvRates2026.json';
+import type { VehicleType } from './types';
+import type { Energy } from './lookup';
+import { hasTenYearReduction, inspectionRequired, parseIsoDate, purchaseVatStatus } from './vehicleRules';
 
 type RatePeriod = {
   from: string;
@@ -37,6 +40,12 @@ export type VehicleCostInput = {
   mileageKm?: number | null;
   region?: string | null;
   hasValidControleTechnique?: boolean | null;
+  vehicleType?: VehicleType;
+  energy?: Energy;
+  fiscalHorsepowerOverride?: number | null;
+  situation?: 'move' | 'purchase';
+  deliveryDate?: string | null;
+  hasEuTypeApproval?: boolean | null;
 };
 
 export type VehicleCostEstimate = {
@@ -44,9 +53,11 @@ export type VehicleCostEstimate = {
   selectedRegionLabel: string | null;
   regionalCvRate: number | null;
   regionalTax: number | null;
-  fixedManagementFee: number;
-  deliveryFee: number;
-  knownTotal: number;
+  fixedManagementFee: number | null;
+  deliveryFee: number | null;
+  knownTotal: number | null;
+  ageReduction: boolean;
+  electricReduction: boolean;
   warnings: string[];
   sources: {
     regionalRates: SourceMetadata;
@@ -67,29 +78,7 @@ function normalizeRegionName(value: string) {
 }
 
 function toDate(value: string | null | undefined) {
-  if (!value) {
-    return null;
-  }
-
-  const parsed = new Date(value);
-  return Number.isNaN(parsed.getTime()) ? null : parsed;
-}
-
-function addMonths(date: Date, months: number) {
-  const copy = new Date(date);
-  copy.setMonth(copy.getMonth() + months);
-  return copy;
-}
-
-function differenceInYears(later: Date, earlier: Date) {
-  let years = later.getFullYear() - earlier.getFullYear();
-  const monthDelta = later.getMonth() - earlier.getMonth();
-
-  if (monthDelta < 0 || (monthDelta === 0 && later.getDate() < earlier.getDate())) {
-    years -= 1;
-  }
-
-  return years;
+  return parseIsoDate(value);
 }
 
 function getRegionEntry(region: string | null | undefined) {
@@ -122,75 +111,75 @@ export function getSupportedRegions() {
 }
 
 export function calculateFiscalHorsepower({
-  powerKw,
-  co2GramsPerKm
+  powerKw
 }: Pick<VehicleCostInput, 'powerKw' | 'co2GramsPerKm'>) {
-  if (
-    powerKw === null ||
-    powerKw === undefined ||
-    co2GramsPerKm === null ||
-    co2GramsPerKm === undefined
-  ) {
+  if (powerKw === null || powerKw === undefined || !Number.isFinite(powerKw) || powerKw <= 0) {
     return null;
   }
-
-  if (powerKw <= 0 || co2GramsPerKm < 0) {
-    return null;
-  }
-
-  // Franse formule voor puissance fiscale / CV: (CO₂ / 45) + (kW / 40)^1,6,
-  // naar beneden afgerond voor de schatting van de carte grise.
-  const rawValue = co2GramsPerKm / 45 + Math.pow(powerKw / 40, 1.6);
-  return Math.floor(rawValue);
+  // First French registration from 2021: CIBS L421-14 and L421-16.
+  // CO2 is not part of this formula. Round to the nearest whole CV.
+  const power = powerKw / 100;
+  const raw = 1.8 * power * power + 3.87 * power + 1.34;
+  return Number.isFinite(raw) ? Math.round(raw) : null;
 }
 
 export function calculateVehicleCosts(input: VehicleCostInput): VehicleCostEstimate {
-  const calculationDate = toDate(input.calculationDate) ?? new Date();
+  const calculationDate = toDate(input.calculationDate);
   const firstRegistrationDate = toDate(input.firstRegistrationDate);
-  const fiscalHorsepower = calculateFiscalHorsepower(input);
+  const validYear = calculationDate?.getUTCFullYear() === regionalRatesSource.year;
+  const type = input.vehicleType ?? 'personenauto';
+  const trailer = type === 'aanhanger_caravan';
+  const validFirstDate = Boolean(firstRegistrationDate && calculationDate && firstRegistrationDate <= calculationDate);
+  const override = input.fiscalHorsepowerOverride;
+  const fiscalHorsepower = trailer ? null : override !== null && override !== undefined
+    ? Number.isInteger(override) && override > 0 ? override : null
+    : type === 'personenauto' && input.hasEuTypeApproval !== false && input.hasEuTypeApproval !== null
+      ? calculateFiscalHorsepower(input) : null;
   const regionEntry = getRegionEntry(input.region);
   const trimmedRegion = input.region?.trim() ?? '';
-  const regionalCvRate = regionEntry
+  const regionalCvRate = regionEntry && calculationDate && validYear
     ? getRateForDate(regionEntry.periods, calculationDate)
     : null;
-  const regionalTax =
-    fiscalHorsepower !== null && regionalCvRate !== null
-      ? Number((fiscalHorsepower * regionalCvRate).toFixed(2))
+  // Clean-vehicle regional relief is a particular tariff: no stacking with
+  // the age reduction (L421-45). Before April, use the official simulator.
+  const cleanEnergy = input.energy === 'electric' || input.energy === 'hydrogen';
+  const specialCleanRegion = cleanEnergy && regionEntry?.region === 'Hauts-de-France';
+  const electricReduction = Boolean(specialCleanRegion && input.calculationDate >= '2026-04-01');
+  const ageReduction = !specialCleanRegion && validFirstDate && hasTenYearReduction(input.firstRegistrationDate ?? '', input.calculationDate);
+  const requiresOfficialEnergyCheck = (specialCleanRegion && !electricReduction) ||
+    (input.energy === 'unknown' && regionEntry?.region === 'Hauts-de-France');
+  const regionalTax = trailer && validYear ? 0 :
+    validYear && validFirstDate && !requiresOfficialEnergyCheck && fiscalHorsepower !== null && regionalCvRate !== null
+      ? Math.round(fiscalHorsepower * regionalCvRate * (ageReduction || electricReduction ? 0.5 : 1))
       : null;
 
   const warnings: string[] = [];
 
-  if (
-    firstRegistrationDate &&
-    (addMonths(firstRegistrationDate, 6).getTime() > calculationDate.getTime() ||
-      (input.mileageKm !== null &&
-        input.mileageKm !== undefined &&
-        input.mileageKm < 6000))
-  ) {
+  if (!trailer && input.situation !== 'move' && purchaseVatStatus(input.firstRegistrationDate ?? '', input.deliveryDate ?? input.calculationDate, input.mileageKm ?? null) === 'check') {
     warnings.push(
-      'Mogelijk btw-aandachtspunt: voertuigen jonger dan 6 maanden of met minder dan 6.000 km kunnen in Frankrijk nog als nieuw worden behandeld.'
+      'Btw-aandachtspunt bij aankoop: alleen meer dan zes maanden én meer dan 6.000 km geldt als gebruikt. Laat de fiscale behandeling bevestigen; eventuele btw is niet in deze registratiekosten opgenomen.'
     );
   }
 
   if (
-    firstRegistrationDate &&
-    differenceInYears(calculationDate, firstRegistrationDate) >= 4 &&
+    inspectionRequired(type, input.firstRegistrationDate ?? '', input.calculationDate) === true &&
     input.hasValidControleTechnique !== true
   ) {
     warnings.push(
-      'Controleer de contrôle technique: bij voertuigen van 4 jaar of ouder is voor de aanvraag meestal een geldige keuring nodig.'
+      'Controleer uw keuringsrapport: bij een personenauto of lichte camper ouder dan vier jaar is een keuring nodig. Een geldige EU-keuring van minder dan zes maanden oud kan voldoen.'
     );
   }
 
-  const fixedManagementFee = fixedFeesSource.fees.managementFee;
-  const deliveryFee = fixedFeesSource.fees.deliveryFee;
-  const knownTotal = Number(
+  if (!validYear) warnings.push('De vastgelegde tarieven gelden voor 2026. Voor deze aanvraagdatum is de raming niet beschikbaar; gebruik de officiële simulator.');
+  const fixedManagementFee = validYear ? fixedFeesSource.fees.managementFee : null;
+  const deliveryFee = validYear ? fixedFeesSource.fees.deliveryFee : null;
+  const knownTotal = regionalTax !== null && fixedManagementFee !== null && deliveryFee !== null ? Number(
     (
       fixedManagementFee +
       deliveryFee +
-      (regionalTax ?? 0)
+      regionalTax
     ).toFixed(2)
-  );
+  ) : null;
 
   return {
     fiscalHorsepower,
@@ -200,6 +189,8 @@ export function calculateVehicleCosts(input: VehicleCostInput): VehicleCostEstim
     fixedManagementFee,
     deliveryFee,
     knownTotal,
+    ageReduction,
+    electricReduction,
     warnings,
     sources: {
       regionalRates: {
