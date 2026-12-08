@@ -146,7 +146,7 @@ export function ImportWizard() {
   const title = ['Wat is uw situatie?', 'Welk voertuig wilt u inschrijven?', 'Waar staat het voertuig op kenteken?', trailer ? 'Uw aanhanger of caravan' : 'Uw voertuiggegevens', 'Waar woont u in Frankrijk?'][question];
 
   return <main className="import-app">
-    <header className="app-brand"><span className="brand-mark" aria-hidden="true">if.</span><span>Infofrankrijk <span className="brand-divider">/</span> praktische keuzehulp</span><span className="brand-tag">Testversie</span></header>
+    <header className="app-brand"><span className="brand-mark" aria-hidden="true">if.</span><span>Infofrankrijk <span className="brand-divider">/</span> praktische keuzehulp</span></header>
     <section className={`import-hero ${stage !== 1 || question !== 0 ? 'is-compact' : ''}`}><div><span className="eyebrow">Goed voorbereid op weg</span><h1>Mijn auto op Frans kenteken</h1><p>Wat kost het, wat hebt u nodig en wat moet u eerst regelen?</p></div><CarDrawing /></section>
     <nav className="journey-nav" aria-label="Voortgang"><ol>{['Mijn voertuig', 'Mijn kosten', 'Mijn stappenplan'].map((label, index) => <li key={label} className={stage === index + 1 ? 'is-current' : stage > index + 1 ? 'is-completed' : ''}><button type="button" aria-current={stage === index + 1 ? 'step' : undefined} disabled={index > 0 && !setupComplete} onClick={() => { setComparing(false); setStage(index + 1); if (index === 0) setQuestion(0); }}><span className="nav-number">{stage > index + 1 ? '✓' : index + 1}</span><span>{label}</span></button></li>)}</ol></nav>
     <div className="wizard-surface">
