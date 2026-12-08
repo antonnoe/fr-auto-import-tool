@@ -1,7 +1,7 @@
 {
   "sourceName": "Service-Public.fr — Quel est le coût de votre carte grise en 2026 ?",
   "sourceUrl": "https://www.service-public.gouv.fr/particuliers/actualites/A18021",
-  "lastChecked": "2026-05-20",
+  "lastChecked": "2026-12-07",
   "year": 2026,
   "rates": [
     { "region": "Auvergne-Rhône-Alpes", "periods": [{ "from": "2026-01-01", "rate": 43 }] },
@@ -17,9 +17,9 @@
         { "from": "2026-04-01", "rate": 43 }
       ]
     },
-    { "region": "Île-de-France", "periods": [{ "from": "2026-03-01", "rate": 68.95 }] },
+    { "region": "Île-de-France", "periods": [{ "from": "2026-01-01", "rate": 54.95 }, { "from": "2026-03-01", "rate": 68.95 }] },
     { "region": "Normandie", "periods": [{ "from": "2026-01-01", "rate": 60 }] },
-    { "region": "Nouvelle-Aquitaine", "periods": [{ "from": "2026-03-01", "rate": 58 }] },
+    { "region": "Nouvelle-Aquitaine", "periods": [{ "from": "2026-01-01", "rate": 53 }, { "from": "2026-03-01", "rate": 58 }] },
     { "region": "Occitanie", "periods": [{ "from": "2026-01-01", "rate": 59.5 }] },
     { "region": "Pays de la Loire", "periods": [{ "from": "2026-01-01", "rate": 51 }] },
     {

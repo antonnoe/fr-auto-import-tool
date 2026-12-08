@@ -2,8 +2,8 @@ import './globals.css';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Je Nederlandse auto importeren en immatriculeren in Frankrijk',
-  description: 'MVP gids voor Nederlandse/EU voertuigen naar Franse registratie.'
+  title: 'Mijn auto op Frans kenteken | Infofrankrijk',
+  description: 'Uw persoonlijke voorbereiding voor een Frans kenteken: voertuiggegevens, een transparante kostenraming en een stappenplan voor uw situatie.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

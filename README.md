@@ -1,5 +1,13 @@
 # Je Nederlandse auto importeren en immatriculeren in Frankrijk (MVP)
 
+## Nieuwe testversie — 7 december 2026
+
+De nieuwe gebruiksroute heet **Mijn auto op Frans kenteken** en bestaat uit drie schermen: voertuig en situatie, kosten en een persoonlijke stapsgewijze handleiding. De handleiding noemt per stap de acties, documenten, instantie en het criterium om de stap af te vinken. Voor keuringen is een locatie-assistent geïntegreerd met DGCCRF-prijzen, adressen en contactlinks. RDW en de Franse gemeente-API vullen beschikbare gegevens aan; handmatige invoer blijft mogelijk.
+
+De testversie wordt afzonderlijk ontwikkeld in pull request [#12](https://github.com/antonnoe/fr-auto-import-tool/pull/12). Dit is geen productievrijgave. De resultaten en beperkingen van de inhoudelijke toetsing staan in [docs/VALIDATIE.md](docs/VALIDATIE.md). De eerder beschreven MVP-componenten hieronder blijven bewaard als baseline; de startpagina gebruikt nu `ImportWizard`.
+
+De technische basis van de testversie is bijgewerkt naar Next.js 15.5.29 vanwege beveiligingsadviezen voor de oorspronkelijke 14.2.5-versie. De React-versies blijven behouden. De bestaande WordPress-publicaties worden door deze wijziging niet aangepast.
+
 Een eenvoudige Next.js MVP die Nederlandstalige gebruikers stap-voor-stap begeleidt bij import/inschrijving van specifieke voertuigen in Frankrijk.
 
 ## Wat is geïmplementeerd

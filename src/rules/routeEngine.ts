@@ -4,6 +4,7 @@ import {
   RouteResult,
   VehicleType
 } from '@/lib/types';
+import { inspectionRequired } from '../lib/vehicleRules';
 
 type IntakeField = keyof Omit<IntakeAnswers, 'vehicleType'>;
 
@@ -91,7 +92,10 @@ function createDossierConsistencyResult(
   };
 }
 
-export function evaluateRoute(answers: IntakeAnswers): RouteResult {
+export function evaluateRoute(
+  answers: IntakeAnswers,
+  context?: { firstRegistrationDate: string; applicationDate: string }
+): RouteResult {
   const blockers: string[] = [];
   const currentStepIds: ActionStepId[] = [];
 
@@ -100,9 +104,12 @@ export function evaluateRoute(answers: IntakeAnswers): RouteResult {
   }
 
   const scenarioConfig = scenarioConfigByVehicleType[answers.vehicleType];
+  const needsInspection = context
+    ? inspectionRequired(answers.vehicleType, context.firstRegistrationDate, context.applicationDate)
+    : scenarioConfig.checkControleTechnique;
 
   const hasIncompleteAnswers = scenarioConfig.requiredBooleanFields.some(
-    (field) => answers[field] === null
+    (field) => answers[field] === null && !(field === 'hasControleTechniqueValid' && needsInspection === false)
   );
 
   if (hasIncompleteAnswers) {
@@ -129,7 +136,7 @@ export function evaluateRoute(answers: IntakeAnswers): RouteResult {
   }
 
   if (
-    scenarioConfig.checkControleTechnique &&
+    scenarioConfig.checkControleTechnique && needsInspection !== false &&
     answers.hasControleTechniqueValid === false
   ) {
     blockers.push('Geldige contrôle technique ontbreekt of is verlopen');

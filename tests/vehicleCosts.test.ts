@@ -5,23 +5,23 @@ import {
   calculateVehicleCosts
 } from '../src/lib/vehicleCosts';
 
-test('berekent fiscale pk als CO₂ en kW aanwezig zijn', () => {
+test('berekent fiscale pk voor eerste Franse inschrijving met de actuele kW-formule', () => {
   assert.equal(
     calculateFiscalHorsepower({
       powerKw: 110,
       co2GramsPerKm: 130
     }),
-    7
+    8
   );
 });
 
-test('laat fiscale pk leeg als CO₂ of kW ontbreekt', () => {
+test('CO₂ is niet nodig voor fiscale pk; ontbrekend vermogen blijft onbekend', () => {
   assert.equal(
     calculateFiscalHorsepower({
       powerKw: 110,
       co2GramsPerKm: null
     }),
-    null
+    8
   );
   assert.equal(
     calculateFiscalHorsepower({
@@ -50,7 +50,7 @@ test('toont een CT-waarschuwing voor oudere voertuigen zonder geldige keuring', 
     hasValidControleTechnique: false
   });
 
-  assert.match(estimate.warnings.join(' '), /contrôle technique/i);
+  assert.match(estimate.warnings.join(' '), /keuringsrapport/i);
 });
 
 test('berekent geen regionale belasting voor een onbekende regio', () => {
@@ -77,7 +77,7 @@ test('berekent de regionale belasting met het 2026-tarief van Hauts-de-France', 
     hasValidControleTechnique: true
   });
 
-  assert.equal(estimate.fiscalHorsepower, 7);
+  assert.equal(estimate.fiscalHorsepower, 8);
   assert.equal(estimate.regionalCvRate, 43);
-  assert.equal(estimate.regionalTax, 301);
+  assert.equal(estimate.regionalTax, 344);
 });
