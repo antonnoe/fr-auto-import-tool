@@ -154,8 +154,31 @@ export function ImportWizard() {
       {stage === 1 && !comparing && <section className="setup-section" aria-labelledby="question-title">
         <div className="question-topline"><span className="eyebrow">Stap 1 van 3</span><span>Vraag {question + 1} van 5</span></div><div className="question-progress" aria-hidden="true"><span style={{ width: `${(question + 1) * 20}%` }} /></div>
         <h2 id="question-title" ref={questionHeading} tabIndex={-1}>{title}</h2>
-        {question === 0 && <><p className="question-intro">We stemmen de uitleg en de documenten op uw situatie af.</p><fieldset className="choice-grid"><legend className="sr-only">Uw situatie</legend><Choice name="situation" selected={details.situation === 'move'} title="Ik neem mijn eigen voertuig mee" description="Bijvoorbeeld omdat ik naar Frankrijk verhuis." onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'move' }); }} /><Choice name="situation" selected={details.situation === 'purchase'} title="Ik koop of heb een voertuig gekocht" description="Ik wil het daarna in Frankrijk inschrijven." onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'purchase' }); }} /></fieldset>
-          <p><button type="button" className="text-button" onClick={() => setComparing(true)}>Twijfelt u nog? Vergelijk meenemen met kopen in Frankrijk →</button></p>
+        {question === 0 && <>
+          <fieldset className="choice-grid" style={{ gridTemplateColumns: '1fr', marginBottom: 20 }}>
+            <legend className="sr-only">Uw situatie</legend>
+            <button type="button" className="button-secondary choice-card" style={{ justifyContent: 'space-between', textAlign: 'left' }} onClick={() => setComparing(true)}>
+              <span>
+                <strong>Ik twijfel of ik mijn auto meeneem</strong>
+                <small>Vergelijk meenemen met verkopen in Nederland en een andere auto kopen in Frankrijk.</small>
+              </span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <Choice
+              name="situation"
+              selected={details.situation === 'move'}
+              title="Ik wil mijn huidige auto op Frans kenteken zetten"
+              description="Ik heb de auto al, bijvoorbeeld omdat ik hem meeneem bij mijn verhuizing."
+              onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'move' }); }}
+            />
+            <Choice
+              name="situation"
+              selected={details.situation === 'purchase'}
+              title="Ik wil een andere auto uit het buitenland op Frans kenteken zetten"
+              description="Ik koop of kocht een auto met een buitenlands kenteken."
+              onSelect={() => { setPhase(''); setVehicleLocation(''); update({ situation: 'purchase' }); }}
+            />
+          </fieldset>
           {details.situation && <label className="field">
             <span>{details.situation === 'move' ? 'Bent u al in Frankrijk gevestigd?' : 'Hebt u het voertuig al gekocht?'}</span>
             <select value={phase} onChange={event => { setPhase(event.target.value); setVehicleLocation(''); }}>
