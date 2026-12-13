@@ -29,6 +29,6 @@ export async function GET(request: NextRequest) {
     }
     return NextResponse.json(mapRdwVehicle(rows[0], fuels, partial));
   } catch {
-    return NextResponse.json({ error: 'De RDW is nu niet bereikbaar. U kunt de gegevens zelf invullen.' }, { status: 503 });
+    return NextResponse.json({ error: 'De RDW is nu niet bereikbaar. Je kunt de gegevens zelf invullen.' }, { status: 503 });
   }
 }

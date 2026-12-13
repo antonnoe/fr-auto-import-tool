@@ -169,7 +169,7 @@ export function calculateVehicleCosts(input: VehicleCostInput): VehicleCostEstim
     input.hasValidControleTechnique !== true
   ) {
     warnings.push(
-      'Controleer uw keuringsrapport: bij een personenauto of lichte camper ouder dan vier jaar is een keuring nodig. Een geldige EU-keuring van minder dan zes maanden oud kan voldoen.'
+      'Controleer je keuringsrapport: bij een personenauto of lichte camper ouder dan vier jaar is een keuring nodig. Een geldige EU-keuring van minder dan zes maanden oud kan voldoen.'
     );
   }
 

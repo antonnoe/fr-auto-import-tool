@@ -11,7 +11,7 @@ export function RouteResultPanel({ result }: { result: RouteResult }) {
 
   return (
     <section className="card">
-      <span className="badge">Uw route-uitkomst</span>
+      <span className="badge">Je route-uitkomst</span>
       <h2>{result.title}</h2>
       <p className="muted">{result.reason}</p>
 
@@ -36,15 +36,15 @@ export function RouteResultPanel({ result }: { result: RouteResult }) {
             background: 'rgba(128, 0, 0, 0.04)'
           }}
         >
-          <strong>Goed nieuws:</strong> er zijn op basis van uw huidige invoer geen directe blokkades zichtbaar.
+          <strong>Goed nieuws:</strong> er zijn op basis van je huidige invoer geen directe blokkades zichtbaar.
         </div>
       )}
 
       <div style={{ marginTop: '22px' }}>
-        <h3>Uw eerstvolgende stappen</h3>
+        <h3>Je eerstvolgende stappen</h3>
         <p className="muted">
-          Werk deze stappen in volgorde af. Per stap ziet u wat u nu moet doen,
-          waar u dat doet, welke documenten nodig zijn en welke fout vaak wordt gemaakt.
+          Werk deze stappen in volgorde af. Per stap zie je wat je nu moet doen,
+          waar je dat doet, welke documenten nodig zijn en welke fout vaak wordt gemaakt.
         </p>
 
         {hasSteps ? (
@@ -124,8 +124,8 @@ export function RouteResultPanel({ result }: { result: RouteResult }) {
           >
             <strong>Nog geen vervolgstappen zichtbaar.</strong>
             <p className="muted" style={{ margin: '8px 0 0 0' }}>
-              Vul eerst uw situatie volledig in. Daarna toont de tool automatisch
-              welke route en welke concrete stappen voor u gelden.
+              Vul eerst je situatie volledig in. Daarna toont de tool automatisch
+              welke route en welke concrete stappen voor jou gelden.
             </p>
           </div>
         )}

@@ -3,11 +3,11 @@ import { ActionStep } from '@/lib/types';
 export const actionSteps: Record<string, ActionStep> = {
   quitus: {
     id: 'quitus',
-    title: 'Vraag eerst uw quitus fiscal aan',
+    title: 'Vraag eerst je quitus fiscal aan',
     doNow:
-      'Neem contact op met het bevoegde belastingkantoor en vraag de quitus fiscal aan voordat u de immatriculatie voortzet.',
+      'Neem contact op met het bevoegde belastingkantoor en vraag de quitus fiscal aan voordat je de immatriculatie voortzet.',
     where:
-      'Bij het bevoegde Franse belastingkantoor voor uw situatie.',
+      'Bij het bevoegde Franse belastingkantoor voor je situatie.',
     neededDocs: [
       'Identiteitsbewijs',
       'Koopfactuur of koopovereenkomst',
@@ -21,7 +21,7 @@ export const actionSteps: Record<string, ActionStep> = {
     id: 'ct',
     title: 'Regel eerst een geldige contrôle technique',
     doNow:
-      'Maak een afspraak bij een erkend Frans controlecentrum en laat het voertuig keuren, als die keuring voor uw situatie vereist is.',
+      'Maak een afspraak bij een erkend Frans controlecentrum en laat het voertuig keuren, als die keuring voor je situatie vereist is.',
     where:
       'Bij een erkend centre de contrôle technique in Frankrijk.',
     neededDocs: [
@@ -51,9 +51,9 @@ export const actionSteps: Record<string, ActionStep> = {
   },
   ants: {
     id: 'ants',
-    title: 'Dien uw dossier in via France Titres / ANTS',
+    title: 'Dien je dossier in via France Titres / ANTS',
     doNow:
-      'Controleer uw dossier nog één keer, upload de stukken en doorloop vervolgens de online aanvraag stap voor stap.',
+      'Controleer je dossier nog één keer, upload de stukken en doorloop vervolgens de online aanvraag stap voor stap.',
     where:
       'Online via France Titres / ANTS.',
     neededDocs: [
@@ -71,7 +71,7 @@ export const actionSteps: Record<string, ActionStep> = {
     id: 'pro',
     title: 'Laat de indiening verzorgen door een erkende professional',
     doNow:
-      'Bereid uw dossier volledig voor en laat de formele indiening daarna uitvoeren door een professionnel habilité of garagebedrijf.',
+      'Bereid je dossier volledig voor en laat de formele indiening daarna uitvoeren door een professionnel habilité of garagebedrijf.',
     where:
       'Bij een garagebedrijf of andere professional met habilitation voor immatriculatie.',
     neededDocs: [
@@ -87,7 +87,7 @@ export const actionSteps: Record<string, ActionStep> = {
     id: 'nameAddressMismatch',
     title: 'Corrigeer afwijkende naam- of documentgegevens',
     doNow:
-      'Controleer of naam, voornamen, adres, kentekenbewijs, factuur of overeenkomst en identiteitsbewijs exact bij elkaar passen. Laat het foutieve document eerst corrigeren voordat u verdergaat.',
+      'Controleer of naam, voornamen, adres, kentekenbewijs, factuur of overeenkomst en identiteitsbewijs exact bij elkaar passen. Laat het foutieve document eerst corrigeren voordat je verdergaat.',
     where:
       'Bij de instantie, verkoper, garage of partij die het foutieve document heeft afgegeven.',
     neededDocs: [
@@ -105,7 +105,7 @@ export const actionSteps: Record<string, ActionStep> = {
     doNow:
       'Zorg voor een recent Frans justificatif de domicile op naam van de aanvrager. Zonder bruikbaar Frans adresbewijs kan de aanvraag doorgaans niet correct worden ingediend.',
     where:
-      'Bij uw eigen administratie: bijvoorbeeld via energieleverancier, internetprovider, verzekeraar of een ander aanvaard Frans adresbewijs.',
+      'Bij je eigen administratie: bijvoorbeeld via energieleverancier, internetprovider, verzekeraar of een ander aanvaard Frans adresbewijs.',
     neededDocs: [
       'Recent Frans justificatif de domicile',
       'Identiteitsbewijs van de aanvrager',
@@ -118,7 +118,7 @@ export const actionSteps: Record<string, ActionStep> = {
     id: 'outscope',
     title: 'Deze situatie valt buiten deze eerste toolversie',
     doNow:
-      'Laat uw dossier beoordelen door een specialist voordat u verdergaat met de standaardprocedure.',
+      'Laat je dossier beoordelen door een specialist voordat je verdergaat met de standaardprocedure.',
     where:
       'Bij een gespecialiseerde importdienst, technisch adviseur of andere bevoegde deskundige.',
     neededDocs: [
@@ -128,6 +128,6 @@ export const actionSteps: Record<string, ActionStep> = {
       'Eventuele aankoopdocumenten'
     ],
     commonMistake:
-      'Toch doorgaan met de standaardstappen terwijl uw dossier een afwijkende of complexere behandeling nodig heeft.'
+      'Toch doorgaan met de standaardstappen terwijl je dossier een afwijkende of complexere behandeling nodig heeft.'
   }
 };

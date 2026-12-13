@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Mijn auto op Frans kenteken | Infofrankrijk',
-  description: 'Uw persoonlijke voorbereiding voor een Frans kenteken: voertuiggegevens, een transparante kostenraming en een stappenplan voor uw situatie.'
+  description: 'Je persoonlijke voorbereiding voor een Frans kenteken: voertuiggegevens, een eerste kostenraming (zonder malus) en een stappenplan voor je situatie.'
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

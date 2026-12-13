@@ -5,7 +5,7 @@ const options = [
     key: 'zelf_indienen' as const,
     title: 'Zelf indienen',
     description:
-      'Dien uw aanvraag zelf online in zodra uw dossier volledig en correct is samengesteld.',
+      'Dien je aanvraag zelf online in zodra je dossier volledig en correct is samengesteld.',
     subtext:
       'Past het best bij een compleet dossier zonder directe blokkades.',
     links: [
@@ -19,9 +19,9 @@ const options = [
     key: 'zelf_voorbereiden_professional' as const,
     title: 'Zelf voorbereiden + professional laten indienen',
     description:
-      'U verzamelt en controleert zelf de documenten. Een professionnel habilité dient daarna de aanvraag voor u in.',
+      'Je verzamelt en controleert zelf de documenten. Een professionnel habilité dient daarna de aanvraag voor jou in.',
     subtext:
-      'Praktisch als u grip wilt houden op het dossier, maar de formele indiening liever uitbesteedt.',
+      'Praktisch als je grip wilt houden op het dossier, maar de formele indiening liever uitbesteedt.',
     links: [
       {
         href: 'https://immatriculation.ants.gouv.fr/services-et-formulaires/geolocaliser-des-professionnels-habilites-a-limmatriculation',
@@ -33,7 +33,7 @@ const options = [
     key: 'eerst_specialist' as const,
     title: 'Eerst specialist / DREAL / fiscus / France Services',
     description:
-      'Kies eerst specialistische of praktische begeleiding als uw dossier afwijkt, nog blokkades heeft of extra beoordeling nodig heeft.',
+      'Kies eerst specialistische of praktische begeleiding als je dossier afwijkt, nog blokkades heeft of extra beoordeling nodig heeft.',
     subtext:
       'Denk aan DREAL bij technische twijfel, de fiscus voor quitus-vragen en France Services voor hulp bij digitale stappen.',
     links: [
@@ -63,7 +63,7 @@ export function ApplicationRouteLinks({
       <span className="badge">Officiële routes en hulp</span>
       <h2>Praktisch routeadvies</h2>
       <p className="muted">
-        Kies de route die het best past bij uw situatie. De kaart met
+        Kies de route die het best past bij je situatie. De kaart met
         aanbeveling sluit aan op de uitkomst van de routechecker hierboven.
       </p>
 
@@ -83,7 +83,7 @@ export function ApplicationRouteLinks({
           >
             {option.key === recommendedAdvice ? (
               <span className="badge" style={{ marginBottom: '12px' }}>
-                Aanbevolen voor uw huidige situatie
+                Aanbevolen voor je huidige situatie
               </span>
             ) : null}
             <h3>{option.title}</h3>

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { formatMoney } from '@/lib/budget';
 
 const fields = [
-  { id: 'importRegistration', label: 'Frans kenteken voor uw eigen auto, inclusief eventuele malus (€)' },
+  { id: 'importRegistration', label: 'Frans kenteken voor je eigen auto, inclusief eventuele malus (€)' },
   { id: 'importExtras', label: 'Overige kosten voor meenemen (€)' },
   { id: 'purchasePrice', label: 'Prijs van de vergelijkbare auto in Frankrijk (€)' },
   { id: 'purchaseExtras', label: 'Franse registratie en overige aankoopkosten (€)' },
@@ -51,8 +51,8 @@ export function BuyOrImport({ open, onBack }: { open: boolean; onBack: () => voi
         <h3 id="keep-car">Mijn auto meenemen</h3>
         {input('importRegistration')}
         {input('importExtras')}
-        <p>Denk aan keuring, conformiteitsbewijs, vervoer en kentekenplaten voor zover u die apart betaalt.</p>
-        <p><strong>Kosten om uw auto mee te nemen: {show(importTotal)}</strong></p>
+        <p>Denk aan keuring, conformiteitsbewijs, vervoer en kentekenplaten voor zover je die apart betaalt.</p>
+        <p><strong>Kosten om je auto mee te nemen: {show(importTotal)}</strong></p>
       </section>
       <section aria-labelledby="replace-car">
         <h3 id="replace-car">Verkopen in Nederland en kopen in Frankrijk</h3>
@@ -60,15 +60,15 @@ export function BuyOrImport({ open, onBack }: { open: boolean; onBack: () => voi
         {input('purchaseExtras')}
         {input('saleProceeds')}
         <p><strong>Netto uitgave na verkoop: {show(buyTotal)}</strong></p>
-        {buyTotal !== null && buyTotal < 0 && <p>Volgens uw invoer houdt u geld over na verkoop en aankoop.</p>}
+        {buyTotal !== null && buyTotal < 0 && <p>Volgens je invoer houd je geld over na verkoop en aankoop.</p>}
       </section>
     </div>
     <div className="notice" role="status">{difference === null
       ? 'Vul de ontbrekende bedragen aan om beide opties te vergelijken.'
       : difference === 0
-        ? 'Volgens uw invoer kosten beide opties evenveel.'
-        : `Volgens uw invoer is ${difference > 0 ? 'meenemen' : 'verkopen en in Frankrijk kopen'} ${show(Math.abs(difference))} voordeliger.`}</div>
-    <p>Weeg ook mee dat u de onderhoudshistorie van uw eigen auto kent. Bedenk hoe lang u tijdens de verhuizing zonder auto kunt en of u tijdelijk vervoer nodig hebt. Tel dat vervoer zo nodig mee bij de betreffende optie.</p>
+        ? 'Volgens je invoer kosten beide opties evenveel.'
+        : `Volgens je invoer is ${difference > 0 ? 'meenemen' : 'verkopen en in Frankrijk kopen'} ${show(Math.abs(difference))} voordeliger.`}</div>
+    <p>Weeg ook mee dat je de onderhoudshistorie van je eigen auto kent. Bedenk hoe lang je tijdens de verhuizing zonder auto kunt en of je tijdelijk vervoer nodig hebt. Tel dat vervoer zo nodig mee bij de betreffende optie.</p>
     <div className="wizard-actions">
       <button type="button" className="button-secondary" onClick={onBack}>← Terug naar mijn situatie</button>
     </div>

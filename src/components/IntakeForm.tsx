@@ -41,22 +41,22 @@ const questions: Record<YesNoField, Question> = {
   },
   hasQuitusFiscal: {
     key: 'hasQuitusFiscal',
-    label: 'Beschikt u al over een quitus fiscal?',
+    label: 'Beschik je al over een quitus fiscal?',
     help: 'Dit fiscale document is vaak nodig vóór de aanvraag van de carte grise.'
   },
   hasControleTechniqueValid: {
     key: 'hasControleTechniqueValid',
-    label: 'Beschikt u al over een geldige contrôle technique, indien die vereist is?',
+    label: 'Beschik je al over een geldige contrôle technique, indien die vereist is?',
     help: 'Voor bepaalde voertuigen is een geldige Franse keuring nodig.'
   },
   hasProofOfAddress: {
     key: 'hasProofOfAddress',
-    label: 'Beschikt u al over een Frans bewijs van adres?',
+    label: 'Beschik je al over een Frans bewijs van adres?',
     help: 'Bijvoorbeeld een recente energierekening of ander aanvaard adresbewijs.'
   },
   hasConformityDoc: {
     key: 'hasConformityDoc',
-    label: 'Beschikt u al over een COC of ander conformiteitsdocument?',
+    label: 'Beschik je al over een COC of ander conformiteitsdocument?',
     help: 'Bijvoorbeeld een certificat de conformité of een gelijkwaardig technisch document.'
   },
   nameAddressMatch: {
@@ -66,8 +66,8 @@ const questions: Record<YesNoField, Question> = {
   },
   wantsProfessionalHelp: {
     key: 'wantsProfessionalHelp',
-    label: 'Wilt u de indiening laten verzorgen door een garage of professionnel habilité?',
-    help: 'U kunt de voorbereiding zelf doen en de formele indiening laten afhandelen.'
+    label: 'Wil je de indiening laten verzorgen door een garage of professionnel habilité?',
+    help: 'Je kunt de voorbereiding zelf doen en de formele indiening laten afhandelen.'
   }
 };
 
@@ -130,9 +130,9 @@ export function IntakeForm({
 
   return (
     <section>
-      <h2>Uw situatie</h2>
+      <h2>Je situatie</h2>
       <p className="muted">
-        Beantwoord de vragen zo volledig mogelijk. De tool bepaalt daarna welke stap u het best eerst zet.
+        Beantwoord de vragen zo volledig mogelijk. De tool bepaalt daarna welke stap je het best eerst zet.
       </p>
 
       <div style={{ marginTop: '18px' }}>

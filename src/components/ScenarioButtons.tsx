@@ -12,7 +12,7 @@ export function ScenarioButtons({
       <h2>Voorbeeldsituaties</h2>
       <p className="muted">
         Kies een voorbeeld om de tool direct met een realistische situatie te vullen.
-        U kunt de antwoorden daarna nog aanpassen.
+        Je kunt de antwoorden daarna nog aanpassen.
       </p>
 
       <div className="grid" style={{ marginTop: '14px' }}>

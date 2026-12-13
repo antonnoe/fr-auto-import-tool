@@ -86,7 +86,7 @@ function createDossierConsistencyResult(
     route: 'X',
     title: 'Route X — Eerst dossierconsistentie herstellen',
     reason:
-      'Eén of meer basisgegevens in uw dossier ontbreken of sluiten nog niet goed op elkaar aan.',
+      'Eén of meer basisgegevens in je dossier ontbreken of sluiten nog niet goed op elkaar aan.',
     blockers,
     currentStepIds
   };
@@ -155,14 +155,14 @@ export function evaluateRoute(
       quitus: {
         route: 'C',
         title: 'Route C — Eerst quitus fiscal regelen',
-        reason: 'Zonder quitus fiscal kunt u de aanvraag meestal niet afronden.',
+        reason: 'Zonder quitus fiscal kun je de aanvraag meestal niet afronden.',
         blockers,
         currentStepIds
       },
       ct: {
         route: 'D',
         title: 'Route D — Eerst contrôle technique regelen',
-        reason: 'U hebt eerst een geldige technische keuring nodig.',
+        reason: 'Je hebt eerst een geldige technische keuring nodig.',
         blockers,
         currentStepIds
       },
@@ -180,7 +180,7 @@ export function evaluateRoute(
         route: 'A',
         title: 'Route A — Zelf online indienen via France Titres / ANTS',
         reason:
-          'Op basis van uw antwoorden lijkt uw dossier voldoende compleet om zelf online in te dienen.',
+          'Op basis van je antwoorden lijkt je dossier voldoende compleet om zelf online in te dienen.',
         blockers,
         currentStepIds
       },
@@ -188,7 +188,7 @@ export function evaluateRoute(
         route: 'B',
         title: 'Route B — Voorbereiding zelf, indiening via professional',
         reason:
-          'Uw dossier lijkt voldoende compleet om de indiening te laten verzorgen door een erkende professional.',
+          'Je dossier lijkt voldoende compleet om de indiening te laten verzorgen door een erkende professional.',
         blockers,
         currentStepIds
       },
@@ -210,7 +210,7 @@ export function evaluateRoute(
       route: 'B',
       title: 'Route B — Voorbereiding zelf, indiening via professional',
       reason:
-        'Uw dossier lijkt voldoende compleet om de indiening te laten verzorgen door een erkende professional.',
+        'Je dossier lijkt voldoende compleet om de indiening te laten verzorgen door een erkende professional.',
       blockers: [],
       currentStepIds: ['pro', 'ants']
     };
@@ -220,7 +220,7 @@ export function evaluateRoute(
     route: 'A',
     title: 'Route A — Zelf online indienen via France Titres / ANTS',
     reason:
-      'Op basis van uw antwoorden lijkt uw dossier voldoende compleet om zelf online in te dienen.',
+      'Op basis van je antwoorden lijkt je dossier voldoende compleet om zelf online in te dienen.',
     blockers: [],
     currentStepIds: ['ants']
   };

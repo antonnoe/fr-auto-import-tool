@@ -18,6 +18,6 @@ export async function GET(request: NextRequest) {
     })).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     return NextResponse.json(communes);
   } catch {
-    return NextResponse.json({ error: 'De gemeentelijst is nu niet bereikbaar. Kies uw regio handmatig.' }, { status: 503 });
+    return NextResponse.json({ error: 'De gemeentelijst is nu niet bereikbaar. Kies je regio handmatig.' }, { status: 503 });
   }
 }

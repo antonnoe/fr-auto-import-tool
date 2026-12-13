@@ -59,3 +59,6 @@ export function mapRdwVehicle(base: DataRow, fuels: DataRow[], partial = false):
     euTypeApproval: /^e\d/i.test(value(base, 'typegoedkeuringsnummer')) ? 'yes' : 'unknown', partial
   };
 }
+
+// Een melding die bewust voor de gebruiker is geschreven; technische fouten (zoals "Failed to fetch") tonen we nooit.
+export class UserMessage extends Error {}
