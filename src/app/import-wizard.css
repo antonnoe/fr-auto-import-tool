@@ -224,6 +224,22 @@
   .import-app .finder-filters { grid-template-columns: 1fr; gap: 0; }
   .import-app .centre-result { padding: 13px; }
   .import-app .centre-result-top { flex-direction: column; gap: 4px; }
+  /* Smalle schermen: leesbaarheid en bruikbaarheid (alleen opmaak) */
+  .import-app .brand-tag { font-size: 12px; }
+  .import-app .eyebrow, .import-app .next-action-label, .import-app .nav-number, .import-app .item-number, .import-app .section-number, .import-app .status, .import-app .cost-table th, .import-app .badge { font-size: 12px; }
+  .import-app .journey-nav button { font-size: 13px; }
+  .import-app .journey-nav .nav-number { font-size: 12px; }
+  .import-app p.subtotal { font-size: 14px !important; }
+  .import-app .app-brand > span:not(.brand-mark), .import-app .brand-divider { font-size: 14px; }
+  .import-app .source-note, .import-app .source-note a, .import-app .app-footer p, .import-app .app-footer strong, .import-app .privacy-note, .import-app .print-actions small, .import-app .field small, .import-app .field > span, .import-app .found-vehicle div > span, .import-app .quiet-note, .import-app .quiet-note > span, .import-app .choice-tick, .import-app .sources-disclosure summary, .import-app .sources-disclosure li > span, .import-app .sources-disclosure li a, .import-app .help-disclosure summary, .import-app .step-guide summary, .import-app .step-guide p, .import-app .step-guide li, .import-app .step-guide a, .import-app .text-link, .import-app .text-button, .import-app .notice, .import-app .notice p, .import-app .notice strong, .import-app .budget-total p, .import-app .vehicle-summary div > span:not(.eyebrow), .import-app .vehicle-summary small, .import-app .summary-price span, .import-app .summary-price small, .import-app .checklist-heading > span, .import-app .cost-table td, .import-app .cost-table td small, .import-app .subtotal, .import-app .subtotal strong, .import-app .document-options label, .import-app .document-options label span, .import-app .inspection-finder p, .import-app .inspection-finder a, .import-app .finder-filters .field, .import-app .finder-result-heading, .import-app .centre-result small, .import-app .selected-centre small, .import-app .centre-result a { font-size: 14px; }
+  .import-app .wizard-actions button, .import-app .centre-result button, .import-app .finder-filters input, .import-app .finder-filters select { font-size: 14px !important; }
+  .import-app summary { min-height: 40px; box-sizing: border-box; padding-top: 9px; padding-bottom: 9px; }
+  .import-app .text-button { min-height: 40px; }
+  .import-app .term-tip { position: static !important; }
+  .import-app .term-tip-button { position: relative; width: 40px !important; height: 40px !important; margin: -9px -9px -9px 0; border: 0 !important; background: transparent !important; font-size: 13px !important; display: inline-flex !important; }
+  .import-app .term-tip-button::before { content: ''; position: absolute; left: 9px; top: 9px; width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(128,0,0,.22); background: rgba(128,0,0,.08); z-index: -1; }
+  .import-app .term-tip-body { position: absolute !important; left: 12px !important; right: 12px !important; width: auto !important; font-size: 14px !important; }
+  .import-app .card, .import-app .grid > article { position: relative; }
 }
 @media print {
   @page { margin: 14mm; }

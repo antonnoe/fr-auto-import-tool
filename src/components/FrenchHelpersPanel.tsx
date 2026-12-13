@@ -60,6 +60,7 @@ function findDescription(match: string) {
 function InfoMarker({ description }: { description: string }) {
   return (
     <details
+      className="term-tip"
       style={{
         display: 'inline-block',
         position: 'relative',
@@ -68,6 +69,7 @@ function InfoMarker({ description }: { description: string }) {
       }}
     >
       <summary
+        className="term-tip-button"
         style={{
           listStyle: 'none',
           cursor: 'pointer',
@@ -89,6 +91,7 @@ function InfoMarker({ description }: { description: string }) {
       </summary>
 
       <div
+        className="term-tip-body"
         style={{
           position: 'absolute',
           top: '30px',
