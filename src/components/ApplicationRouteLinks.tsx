@@ -38,7 +38,7 @@ const options = [
       'Denk aan DREAL bij technische twijfel, de fiscus voor quitus-vragen en France Services voor hulp bij digitale stappen.',
     links: [
       {
-        href: 'https://www.ecologie.gouv.fr/dreal-et-deal',
+        href: 'https://www.ecologie.gouv.fr/services-deconcentres-du-ministere',
         label: 'Zoek DREAL / DEAL'
       },
       {

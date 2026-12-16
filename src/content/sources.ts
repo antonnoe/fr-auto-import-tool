@@ -22,5 +22,5 @@ export const officialLinks = {
   ants: 'https://immatriculation.ants.gouv.fr/',
   professional: 'https://immatriculation.ants.gouv.fr/services-et-formulaires/geolocaliser-des-professionnels-habilites-a-limmatriculation',
   services: 'https://www.france-services.gouv.fr/le-reseau',
-  dreal: 'https://www.ecologie.gouv.fr/dreal-et-deal'
+  dreal: 'https://www.ecologie.gouv.fr/services-deconcentres-du-ministere'
 };
